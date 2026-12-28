@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#192332">
+<title>Kwik Cash — Member Portal</title>
+<style>
+:root{--navy:#192332;--navy2:#101a2b;--pink:#d83e78;--muted:#7d8791;--bg:#f1f3f7;--line:#e2e5e9;--green:#1c9a61;--white:#fff;--shadow:0 5px 18px rgba(25,35,50,.06)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#171a1f;background:var(--bg);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #00000008}.hamb{border:0;background:none;font-size:26px;color:#45515e}.topright{display:flex;align-items:center;gap:18px}.bell{border:0;background:none;font-size:22px;position:relative}.badge{position:absolute;top:-7px;right:-7px;background:var(--pink);color:white;border-radius:50%;font-size:10px;padding:4px 6px}.userbtn{border:0;background:none;display:flex;align-items:center;gap:9px;color:#66717b}.avatar{width:38px;height:38px;border-radius:50%;background:#e6eaf0;display:grid;place-items:center;font-weight:bold;color:var(--navy)}
+.layout{max-width:1000px;margin:auto;padding:18px 16px 100px}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.balance{background:var(--navy);color:#fff;border-radius:25px;padding:22px 17px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}.balance strong{font-size:25px}.balance small,.stat small{font-size:9px;letter-spacing:1px;color:#aeb8c4;margin-top:8px}.stats{display:grid;gap:9px}.stat{background:var(--navy);color:#fff;border-radius:22px;padding:15px 16px;min-height:44px}.stat strong{font-size:16px}.quick{margin-top:16px;background:#fff;border-radius:18px;padding:20px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:var(--shadow)}.quick button{border:0;background:none;font-weight:700;display:flex;align-items:center;gap:10px;flex-direction:column;color:#111;padding:5px 2px}.quick i{font-style:normal;font-size:24px}.panel{background:#fff;border-radius:18px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}h1{font-size:22px;margin:4px 0 8px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);line-height:1.6}.refbox{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;align-items:center;gap:8px;margin-top:14px;overflow-wrap:anywhere}.refbox span{flex:1;color:#77818b;line-height:1.5}.btn{border:0;border-radius:6px;background:var(--navy);color:#fff;padding:12px 16px;font-weight:600}.btn.pink{background:var(--pink)}.btn.light{background:#eef1f5;color:#273343}.btn.outline{background:#fff;color:var(--navy);border:1px solid var(--navy)}.btn:disabled{opacity:.5;cursor:not-allowed}.full{width:100%}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:grid;grid-template-columns:repeat(4,1fr);z-index:30;padding:6px 5px max(6px,env(safe-area-inset-bottom));box-shadow:0 -4px 15px #0002}.bottom button{border:0;background:transparent;color:#aab3bf;padding:9px 2px 7px;font-size:11px;display:flex;align-items:center;gap:5px;flex-direction:column}.bottom button b{font-size:20px}.bottom button.active{color:#e23b43;background:#263244;border-radius:16px}
+.drawer{position:fixed;inset:70px auto 65px 0;width:min(78vw,330px);background:#fff;z-index:25;box-shadow:8px 0 25px #0002;padding:12px 0;transform:translateX(-110%);transition:.22s}.drawer.open{transform:translateX(0)}.drawer button{width:100%;border:0;background:#fff;text-align:left;padding:17px 25px;font-size:16px;font-weight:600;color:#344050}.drawer button:active,.drawer button:hover{background:#f5f6f8}.overlay{position:fixed;inset:70px 0 60px;background:#0005;z-index:24;display:none}.overlay.show{display:block}
+label{display:block;color:#59636e;margin:14px 0 7px}input,select,textarea{width:100%;border:1px solid #d7dadd;border-radius:8px;padding:13px 14px;background:#fff;color:#202832;outline:none}input:focus,select:focus,textarea:focus{border-color:#8494aa}textarea{min-height:90px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.notice{border-left:3px solid var(--pink);background:#fff4f8;padding:12px;border-radius:7px;color:#65404f;line-height:1.5;margin:12px 0}.success{background:#edf8f2;border-left-color:var(--green);color:#24543d}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f7f8fa;color:#4c5661}td .btn{padding:7px 10px;font-size:11px}.pill{display:inline-block;background:#eef2f6;color:#52606c;border-radius:20px;padding:4px 8px;font-size:10px}.rowbetween{display:flex;justify-content:space-between;align-items:center;gap:10px}.chatbox{height:320px;overflow:auto;background:#f6f7f9;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:82%;padding:10px 12px;border-radius:12px;background:#fff;align-self:flex-start;line-height:1.45}.bubble.mine{align-self:flex-end;background:#e5edf9}.chatcompose{display:flex;gap:8px;margin-top:10px;align-items:center}.chatcompose input{flex:1;min-width:0}.chatcompose button{flex-shrink:0}.floathelp{position:fixed;right:16px;bottom:86px;width:52px;height:52px;border:0;border-radius:50%;background:var(--pink);color:#fff;font-size:23px;z-index:19;box-shadow:0 5px 18px #0003}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 14px}.authcard{width:min(100%,530px);background:#fff;padding:35px 28px;border-radius:7px;box-shadow:var(--shadow);text-align:center}.logo{font-weight:900;color:var(--navy);font-size:25px;letter-spacing:1px;margin-bottom:25px}.logo span{color:#5eaa35}.authcard h1{font-size:25px}.authcard .muted{margin-bottom:22px}.authcard form{text-align:left}.authswitch{margin-top:18px;color:var(--muted)}.authswitch button{border:0;background:none;color:var(--pink);font-weight:bold}
+
+.metricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#f5f6f8;padding:12px;border-radius:10px}.metric strong{display:block;font-size:18px;margin-bottom:5px}.metric small{font-size:10px;color:var(--muted)}
+.adminonly{display:none}.isadmin .adminonly{display:block}.footerhint{font-size:11px;color:#8a929b;margin-top:14px;line-height:1.5}
+@media(min-width:760px){.layout{padding-top:28px}.cards{grid-template-columns:1fr 1fr}.balance{min-height:190px}.bottom{max-width:1000px;left:50%;transform:translateX(-50%);border-radius:15px 15px 0 0}.quick{padding:25px}.panel{padding:24px}}
+@media(max-width:480px){.layout{padding-left:12px;padding-right:12px}.balance{min-height:135px;padding:16px 13px}.balance strong{font-size:21px}.stat{padding:12px}.stat strong{font-size:14px}.panel{padding:16px}.formgrid{grid-template-columns:1fr}.quick button{font-size:12px}.authcard{padding:30px 20px}}
+</style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="auth" class="auth">
+ <div class="authcard">
+  <div class="logo"><span>KWIK</span> CASH</div>
+  <h1 id="authTitle">Create Your Account</h1>
+  <p class="muted" id="authSub">Register to access your Kwik Cash member account.</p>
+  <form id="authForm">
+   <div id="loginFields" class="hidden"><label>Username or email *</label><input id="loginIdentity" autocomplete="username" placeholder="Enter username or email"></div>
+   <div id="regFields">
+    <label>Username *</label><input id="regUsername" autocomplete="username" placeholder="Enter your username" required>
+    <label>Email address *</label><input id="regEmail" type="email" placeholder="Enter your active email" required>
+    <label>Phone number *</label><input id="regPhone" inputmode="tel" placeholder="Enter phone number" required>
+    <label>Country *</label><select id="regCountry" required><option value="">Select your country</option><option value="UG">Uganda</option><option value="KE">Kenya</option><option value="TZ">Tanzania</option></select>
+   </div>
+   <label>Password *</label><input id="authPassword" type="password" minlength="6" placeholder="Enter password" required>
+   <button class="btn full" id="authSubmit" style="margin-top:18px">Register</button>
+  </form>
+  <div class="authswitch" id="authSwitch">Already have an account? <button type="button" onclick="toggleAuth()">Login here</button></div>
+  <p class="footerhint">Prototype only. Do not enter real payment credentials or rely on displayed projections as guaranteed returns.</p>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+<header class="topbar">
+ <button class="hamb" onclick="toggleDrawer()" aria-label="Open menu">☰</button>
+ <div class="topright"><button class="bell" onclick="showPage('notifications')">♧<span class="badge" id="notifCount">1</span></button><button class="userbtn" onclick="showPage('profile')"><span class="avatar" id="avatar">K</span><span id="topUsername">member</span>⌄</button></div>
+</header>
+<div class="overlay" id="overlay" onclick="toggleDrawer()"></div>
+<nav class="drawer" id="drawer">
+ <button onclick="nav('dashboard')">▦　Dashboard</button><button onclick="nav('deposit')">▣　Deposit</button><button onclick="nav('withdraw')">♜　Withdraw</button><button onclick="nav('investments')">◩　Investment Table</button><button onclick="nav('reports')">◷　Reports</button><button onclick="nav('referrals')">♧　Referrals</button><button onclick="nav('profile')">♙　Profile</button><button onclick="nav('chat')">✉　Messages</button><button class="adminonly" onclick="nav('admin')">⚙　Admin Panel</button><button onclick="logout()">⇥　Logout</button>
+</nav>
+<main class="layout">
+
+ <section class="page active" id="page-dashboard">
+  <div class="cards">
+   <div class="balance"><strong id="balance">UGX 0</strong><small>ACCOUNT BALANCE</small></div>
+   <div class="stats"><div class="stat"><strong id="cumEarn">UGX 0</strong><small>CUMULATIVE EARNINGS</small></div><div class="stat"><strong id="invested">UGX 0</strong><small>TOTAL INVESTED</small></div><div class="stat"><strong id="withdrawn">UGX 0</strong><small>TOTAL WITHDRAWN</small></div></div>
+  </div>
+  <div class="quick">
+   <button onclick="nav('deposit')"><i>▣</i>Deposit</button><button onclick="nav('reinvest')"><i>⟳</i>Re-invest</button><button onclick="nav('withdraw')"><i>♜</i>Withdraw</button><button onclick="nav('reports')"><i>▤</i>Records</button>
+  </div>
+  <div class="panel"><h2>Referral Program</h2><p class="muted">Invite friends and view your referral activity.</p><div class="refbox"><span id="refLink">https://kwikcash.example/register?ref=KWIK0001</span><button class="btn outline" onclick="copyReferral()">Copy</button></div></div>
+  <div class="panel"><div class="rowbetween"><h2>Account overview</h2><span class="pill">Account overview</span></div><div class="metricgrid"><div class="metric"><strong id="activeCount">0</strong><small>ACTIVE INVESTMENTS</small></div><div class="metric"><strong id="refCount">0</strong><small>REFERRALS</small></div><div class="metric"><strong id="pendingCount">0</strong><small>PENDING REQUESTS</small></div></div></div>
+  <div class="panel"><div class="rowbetween"><h2>Quick links</h2></div><div class="quick" style="margin:0;box-shadow:none;padding:8px 0"><button onclick="nav('appinstall')"><i>⇩</i>App</button><button onclick="nav('help')"><i>◉</i>Help</button><button onclick="nav('chat')"><i>✉</i>Messages</button></div></div>
+ </section>
+
+ <section class="page" id="page-investments">
+  <h1>Investment Table</h1><p class="muted">Review the requested example calculation before making a decision.</p>
+  <div class="notice"><b>Important:</b> 8% daily for 45 days is an extremely high, unverified return. The figures below are mathematical illustrations only, not an offer, promise, or guaranteed income. This demo does not invest money or credit earnings.</div>
+  <div class="panel"><div class="tablewrap"><table><thead><tr><th>Investment amount</th><th>Daily example (8%)</th><th>Duration</th><th>Example total* </th><th></th></tr></thead><tbody id="investmentRows"></tbody></table></div><p class="footerhint">*Example total is simple daily earnings × 45 days and excludes return of principal. Actual returns, if any, depend on a lawful, independently verified product and its terms.</p></div>
+  <div class="panel"><h2>Calculate an amount</h2><label>Amount (<span class="currency">UGX</span>)</label><input id="calcAmount" type="number" min="5000" max="5000000" step="1" value="5000"><button class="btn full" style="margin-top:12px" onclick="calculate()">Calculate illustration</button><div id="calcResult" class="notice hidden"></div></div>
+ </section>
+
+ <section class="page" id="page-deposit">
+  <h1>Deposit</h1><p class="muted">Choose your country and mobile money network.</p>
+  <div class="panel"><div class="notice">A payment provider must be configured on the server. A deposit is recognized only after the backend verifies the provider webhook and posts a ledger entry.</div>
+   <label>Country *</label><select id="depCountry" onchange="updateNetworks('dep')" required><option value="UG">Uganda</option><option value="KE">Kenya</option><option value="TZ">Tanzania</option></select>
+   <label>Network provider *</label><select id="depNetwork"></select>
+   <label>Phone number *</label><div class="rowbetween" style="gap:7px"><span id="depCode" class="pill" style="padding:14px">+256</span><input id="depPhone" inputmode="tel" placeholder="Phone number" style="flex:1"></div>
+   <label>Amount (<span class="currency">UGX</span>) *</label><input id="depAmount" type="number" min="5000" placeholder="Minimum 5,000">
+   <button class="btn full" style="margin-top:16px" onclick="submitDemo('deposit')">Deposit</button><div id="depMessage"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-withdraw">
+  <h1>Withdraw</h1><p class="muted">Withdrawal request preview.</p>
+  <div class="panel"><div class="notice">A withdrawal requires an active investment under the proposed rules. This demo cannot transfer funds.</div>
+   <label>Country *</label><select id="wdCountry" onchange="updateNetworks('wd')"><option value="UG">Uganda</option><option value="KE">Kenya</option><option value="TZ">Tanzania</option></select>
+   <label>Network provider *</label><select id="wdNetwork"></select>
+   <label>Phone number *</label><div class="rowbetween" style="gap:7px"><span id="wdCode" class="pill" style="padding:14px">+256</span><input id="wdPhone" inputmode="tel" placeholder="Phone number" style="flex:1"></div>
+   <label>Account name *</label><input id="wdName" placeholder="Name registered with mobile money">
+   <label>Amount (<span class="currency">UGX</span>) *</label><input id="wdAmount" type="number" min="2000" placeholder="Minimum 2,000">
+   <div class="notice" id="feePreview">Withdrawal fee: 7% · Net amount: —</div>
+   <button class="btn full" style="margin-top:12px" onclick="submitDemo('withdraw')">Submit withdrawal request</button><div id="wdMessage"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-reinvest">
+  <h1>Re-invest</h1><p class="muted">Review the effect of a proposed reinvestment.</p>
+  <div class="panel"><div class="notice">Reinvestment is processed only by the server after it validates your available balance, product terms and authorization.</div><label>Amount to reinvest (<span class="currency">UGX</span>)</label><input id="reAmount" type="number" min="5000" placeholder="Enter amount"><div id="rePreview" class="notice hidden"></div><button class="btn full" onclick="previewReinvest()">Review consequences</button><button class="btn light full" style="margin-top:8px" onclick="confirmReinvest()">Submit reinvestment request</button><div id="reMessage"></div></div>
+ </section>
+
+ <section class="page" id="page-referrals">
+  <h1>Referral Analysis</h1><p class="muted">Your referral link and level-by-level commission structure.</p>
+  <div class="panel"><h2>Your referral link</h2><div class="refbox"><span id="refLink2"></span><button class="btn outline" onclick="copyReferral()">Copy</button></div></div>
+  <div class="panel"><h2>Commission levels</h2><div class="tablewrap"><table><thead><tr><th>Level</th><th>Commission rate</th><th>Referral count</th><th>Commission status</th></tr></thead><tbody><tr><td>Level 1</td><td>15%</td><td>0</td><td><span class="pill">Not connected</span></td></tr><tr><td>Level 2</td><td>10%</td><td>0</td><td><span class="pill">Not connected</span></td></tr><tr><td>Level 3</td><td>5%</td><td>0</td><td><span class="pill">Not connected</span></td></tr></tbody></table></div><p class="footerhint">Rates are displayed as requested examples only. No referral commissions are calculated or paid in this prototype.</p></div>
+  <div class="panel"><h2>Referral performance</h2><div class="metricgrid"><div class="metric"><strong>0</strong><small>TOTAL INVITES</small></div><div class="metric"><strong>0</strong><small>ACTIVE</small></div><div class="metric"><strong id="refEarn">0</strong><small>DEMO COMMISSION</small></div></div></div>
+ </section>
+
+ <section class="page" id="page-reports">
+  <h1>Reports & Transactions</h1><p class="muted">Review your account transactions and their current statuses.</p>
+  <div class="panel"><div class="tablewrap"><table><thead><tr><th>Date</th><th>Transaction</th><th>Amount</th><th>Status</th><th>Details</th></tr></thead><tbody id="txRows"><tr><td colspan="5">No transactions recorded.</td></tr></tbody></table></div></div>
+  <div class="panel hidden" id="txDetail"><div class="rowbetween"><h2>Transaction details</h2><button class="btn light" onclick="document.getElementById('txDetail').classList.add('hidden')">Close</button></div><div id="txDetailBody"></div></div>
+ </section>
+
+ <section class="page" id="page-profile">
+  <h1>My Profile</h1><p class="muted">Your registration and account information.</p><div class="panel" id="profileDetails"></div><div class="notice">Profile details are read-only. Contact the administrator through inbuilt messages if a correction is required.</div><button class="btn full" onclick="nav('chat')">Contact administrator</button>
+ </section>
+
+ <section class="page" id="page-chat">
+  <h1>Messages</h1><p class="muted">Inbuilt member-to-administrator conversation.</p>
+  <div class="panel"><div class="chatbox" id="chatMessages"><div class="bubble">Welcome to Kwik Cash support. Send a message here and an administrator can respond when the live service is connected.</div></div><div class="chatcompose"><input id="chatInput" placeholder=" " aria-label="Type a message"><label for="chatFile" class="btn light" style="margin:0;padding:12px">＋</label><input id="chatFile" type="file" class="hidden"><button class="btn" onclick="sendChat()">Send</button></div><div id="fileName" class="footerhint"></div></div>
+ </section>
+
+ <section class="page" id="page-help">
+  <h1>Help & About Kwik Cash</h1><div class="panel"><h2>What is Kwik Cash?</h2><p class="muted">Kwik Cash is a proposed digital member platform intended to provide account registration, transaction records, referral tracking, customer support and access to investment-product information. Members can view their profile, review activity and contact the administrator through the inbuilt messaging area.</p><h2 style="margin-top:20px">How it is intended to work</h2><p class="muted">A member creates an account and selects a supported country. The selected country determines the displayed currency and available mobile-money network options. The member can review product terms, submit a deposit request through an integrated payment provider, and see confirmed transactions in Reports. Withdrawals, if offered, must be processed through a compliant payment provider and only after eligibility and identity checks. Referral activity is tracked transparently, with clear terms for any eligible commission.</p><p class="muted">This interface is designed to connect to a secure Kwik Cash API. Registration, balances, transaction records, deposits, withdrawals, investment accounting, referral commissions and chat must be performed and verified by the backend. The payment provider must notify the backend through authenticated webhooks; a browser redirect alone must never confirm a payment.</p><h2 style="margin-top:20px">Responsible use</h2><p class="muted">Do not send money based on a displayed projection. Verify the operator, legal authorization, investment risks, fees, withdrawal terms and payment-provider details independently before participating in any financial product.</p></div></section>
+
+ <section class="page" id="page-appinstall">
+  <h1>Kwik Cash App</h1><div class="panel"><h2>Install Kwik Cash</h2><p class="muted">If this website is hosted with a valid HTTPS address and a web-app manifest/service worker, your browser may offer an install option.</p><button class="btn full" id="installBtn" onclick="installApp()">Install app</button><div id="installMessage" class="notice">Install availability depends on HTTPS hosting, a web-app manifest and a service worker.</div></div>
+ </section>
+
+ <section class="page" id="page-notifications">
+  <h1>Notifications</h1><div class="panel"><p class="muted">Welcome to Kwik Cash. Your account notifications will appear here.</p><p class="muted">Your account is currently running in demonstration mode.</p></div>
+ </section>
+
+ <section class="page adminonly" id="page-admin">
+  <h1>Administrator Panel</h1><p class="muted">Administration overview. All privileged actions must be authorized and recorded by the server.</p>
+  <div class="notice">This front-end role check is not secure. Never deploy admin permissions, balances, approvals or configuration based only on browser-side code.</div>
+  <div class="panel"><h2>Platform controls</h2><div class="metricgrid"><div class="metric"><strong>0</strong><small>MEMBERS</small></div><div class="metric"><strong>0</strong><small>PENDING DEPOSITS</small></div><div class="metric"><strong>0</strong><small>WITHDRAWALS</small></div></div><label>Payment gateway status</label><select disabled><option>Not connected</option></select><label>Support notice</label><textarea placeholder="Admin announcement configuration requires backend"></textarea><button class="btn full" disabled>Save settings — backend required</button></div>
+ </section>
+ <p class="footerhint">Kwik Cash member portal.</p>
+</main>
+<nav class="bottom"><button class="active" data-page="dashboard" onclick="nav('dashboard')"><b>⌂</b>Home</button><button data-page="reports" onclick="nav('reports')"><b>▣</b>Reports</button><button data-page="investments" onclick="nav('investments')"><b>▥</b>Plans</button><button onclick="logout()"><b>⇥</b>Logout</button></nav>
+<button class="floathelp" onclick="nav('chat')" aria-label="Customer support">✉</button>
+</div>
+<script>
+/*
+  KWIK CASH FRONT-END / API CONTRACT
+  Set API_BASE to your deployed backend URL. This HTML never stores balances or
+  confirms payments locally. All money movement and permissions are server-side.
+*/
+const API_BASE = '/api'; // e.g. https://api.yourdomain.com/api
+let user=null,authMode='register',installPrompt=null,transactions=[],authToken=null;
+const countries={UG:{name:'Uganda',code:'+256',currency:'UGX',networks:['MTN Mobile Money','Airtel Money']},KE:{name:'Kenya',code:'+254',currency:'KES',networks:['M-PESA','Airtel Money']},TZ:{name:'Tanzania',code:'+255',currency:'TZS',networks:['M-Pesa','Tigo Pesa','Airtel Money','HaloPesa']}};
+const money=n=>`${countries[user?.country||'UG'].currency} ${Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}`;
+async function api(path,{method='GET',body,auth=true}={}){const headers={'Content-Type':'application/json'};if(authToken&&auth)headers.Authorization=`Bearer ${authToken}`;const res=await fetch(`${API_BASE}${path}`,{method,headers,body:body?JSON.stringify(body):undefined,credentials:'same-origin'});let data={};try{data=await res.json()}catch{}if(!res.ok)throw new Error(data.message||data.error||`Request failed (${res.status})`);return data}
+function message(id,text,ok=false){const el=document.getElementById(id);if(el)el.innerHTML=`<div class="notice ${ok?'success':''}">${escapeHTML(text)}</div>`}
+function toggleAuth(){authMode=authMode==='register'?'login':'register';document.getElementById('authTitle').textContent=authMode==='register'?'Create Your Account':'Welcome Back';document.getElementById('authSub').textContent=authMode==='register'?'Register to access your Kwik Cash member account.':'Login to your Kwik Cash account.';document.getElementById('regFields').classList.toggle('hidden',authMode==='login');document.getElementById('loginFields').classList.toggle('hidden',authMode!=='login');document.getElementById('authSubmit').textContent=authMode==='register'?'Register':'Login';document.getElementById('authSwitch').innerHTML=authMode==='register'?'Already have an account? <button type="button" onclick="toggleAuth()">Login here</button>':'Don’t have an account? <button type="button" onclick="toggleAuth()">Register here</button>';document.getElementById('authPassword').value=''}
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const btn=document.getElementById('authSubmit');btn.disabled=true;btn.textContent='Please wait…';try{let data;if(authMode==='register'){const country=document.getElementById('regCountry').value;if(!country)throw Error('Please select your country.');data=await api('/auth/register',{method:'POST',auth:false,body:{username:document.getElementById('regUsername').value.trim(),email:document.getElementById('regEmail').value.trim(),phone:document.getElementById('regPhone').value.trim(),country,password:document.getElementById('authPassword').value}})}else{data=await api('/auth/login',{method:'POST',auth:false,body:{identity:document.getElementById('loginIdentity').value.trim(),password:document.getElementById('authPassword').value}})}if(!data.token||!data.user)throw Error('The API response must include token and user.');authToken=data.token;user=data.user;startApp()}catch(err){alert(err.message+'\n\nConfirm that the Kwik Cash backend API is deployed and API_BASE is correct.')}finally{btn.disabled=false;btn.textContent=authMode==='register'?'Register':'Login'}});
+function startApp(){document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('topUsername').textContent=user.username||user.name||'Member';document.getElementById('avatar').textContent=(user.username||user.name||'K')[0].toUpperCase();document.body.classList.toggle('isadmin',user.role==='admin');const link=`${location.origin}/register?ref=${encodeURIComponent(user.referral_code||user.username||'')}`;document.getElementById('refLink').textContent=document.getElementById('refLink2').textContent=link;updateCountryUI();renderInvestmentRows();loadDashboard();renderProfile();loadTransactions()}
+function logout(){authToken=null;user=null;document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');toggleAuth();document.body.classList.remove('isadmin')}
+function nav(name){showPage(name);toggleDrawer(true)}function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById('page-'+name);if(target)target.classList.add('active');document.querySelectorAll('.bottom button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(name==='reports')loadTransactions();if(name==='referrals')loadReferrals();if(name==='chat')loadMessages()}
+function toggleDrawer(close){let d=document.getElementById('drawer'),o=document.getElementById('overlay');if(close===true){d.classList.remove('open');o.classList.remove('show')}else{d.classList.toggle('open');o.classList.toggle('show')}}
+function updateNetworks(prefix){let country=document.getElementById(prefix+'Country').value,c=countries[country],sel=document.getElementById(prefix+'Network');sel.innerHTML=c.networks.map(n=>`<option>${n}</option>`).join('');document.getElementById(prefix+'Code').textContent=c.code}
+function updateCountryUI(){['dep','wd'].forEach(p=>{document.getElementById(p+'Country').value=user.country||'UG';updateNetworks(p)});document.querySelectorAll('.currency').forEach(x=>x.textContent=countries[user.country||'UG'].currency)}
+function renderInvestmentRows(){let amounts=[5000,10000,25000,50000,100000,250000,500000,1000000,2500000,5000000];document.getElementById('investmentRows').innerHTML=amounts.map(a=>`<tr><td>${money(a)}</td><td>${money(a*.08)}</td><td>45 days</td><td>${money(a*.08*45)}</td><td><button class="btn outline" onclick="selectAmount(${a})">Select</button></td></tr>`).join('')}
+function selectAmount(a){nav('deposit');document.getElementById('depAmount').value=a}
+function calculate(){let a=Number(document.getElementById('calcAmount').value),box=document.getElementById('calcResult');box.classList.remove('hidden');if(a<5000||a>5000000){box.textContent='Enter an amount from 5,000 to 5,000,000.';return}box.textContent=`Illustrative arithmetic only: 8% daily = ${money(a*.08)}; 45-day arithmetic = ${money(a*.08*45)}. Not a guaranteed return.`}
+async function submitDemo(type){const prefix=type==='deposit'?'dep':'wd',amount=Number(document.getElementById(prefix+'Amount').value),min=type==='deposit'?5000:2000,msgId=type==='deposit'?'depMessage':'wdMessage';if(!amount||amount<min)return message(msgId,`Minimum ${type==='deposit'?'deposit':'withdrawal'} amount is ${money(min)}.`);const country=document.getElementById(prefix+'Country').value,phone=document.getElementById(prefix+'Phone').value.trim();if(!phone)return message(msgId,'Enter your phone number.');const payload={amount,country,network:document.getElementById(prefix+'Network').value,phone,phone_country_code:countries[country].code};if(type==='withdraw'){payload.account_name=document.getElementById('wdName').value.trim();if(!payload.account_name)return message(msgId,'Enter the mobile-money account name.');}const btn=type==='deposit'?document.querySelector('#page-deposit button[onclick]'):document.querySelector('#page-withdraw button[onclick]');if(btn)btn.disabled=true;try{if(type==='deposit'){const d=await api('/deposits',{method:'POST',body:payload});if(d.checkout_url){location.href=d.checkout_url;return}message(msgId,d.message||'Deposit request created. Waiting for verified payment-provider confirmation.',true)}else{const d=await api('/withdrawals',{method:'POST',body:payload});message(msgId,d.message||'Withdrawal request submitted for server-side eligibility checks.',true)}await loadDashboard();await loadTransactions()}catch(err){message(msgId,err.message)}finally{if(btn)btn.disabled=false}}
+function previewReinvest(){let a=Number(document.getElementById('reAmount').value),box=document.getElementById('rePreview');box.classList.remove('hidden');box.textContent=a>=5000?`The server will check whether ${money(a)} is available and show the applicable terms before confirming.`:`Enter at least ${money(5000)}.`}
+async function confirmReinvest(){let amount=Number(document.getElementById('reAmount').value);if(amount<5000)return message('reMessage','Enter an amount of at least 5,000.');try{const d=await api('/reinvestments',{method:'POST',body:{amount}});message('reMessage',d.message||'Reinvestment request submitted.',true);await loadDashboard()}catch(e){message('reMessage',e.message)}}
+async function loadDashboard(){try{const d=await api('/dashboard');const b=d.balances||{};document.getElementById('balance').textContent=money(b.account_balance);document.getElementById('cumEarn').textContent=money(b.cumulative_earnings);document.getElementById('invested').textContent=money(b.total_invested);document.getElementById('withdrawn').textContent=money(b.total_withdrawn);document.getElementById('activeCount').textContent=d.active_investments??0;document.getElementById('refCount').textContent=d.referral_count??0;document.getElementById('pendingCount').textContent=d.pending_requests??0}catch(e){console.warn('Dashboard API:',e.message);document.getElementById('balance').textContent='—';document.getElementById('cumEarn').textContent='—';document.getElementById('invested').textContent='—';document.getElementById('withdrawn').textContent='—'}}
+async function loadTransactions(){try{const d=await api('/transactions');transactions=d.transactions||[];renderTransactions()}catch(e){document.getElementById('txRows').innerHTML=`<tr><td colspan="5">Unable to load transactions: ${escapeHTML(e.message)}</td></tr>`}}
+function renderTransactions(){let body=document.getElementById('txRows');body.innerHTML=transactions.length?transactions.map((t,i)=>`<tr><td>${escapeHTML(t.created_at||t.date||'')}</td><td>${escapeHTML(t.type||'Transaction')}</td><td>${money(t.amount)}</td><td><span class="pill">${escapeHTML(t.status||'Pending')}</span></td><td><button class="btn outline" onclick="viewTx(${i})">View</button></td></tr>`).join(''):'<tr><td colspan="5">No transactions recorded.</td></tr>'}
+function viewTx(i){let t=transactions[i];document.getElementById('txDetail').classList.remove('hidden');document.getElementById('txDetailBody').innerHTML=`<p><b>Reference:</b> ${escapeHTML(t.reference||t.id||'—')}</p><p><b>Date:</b> ${escapeHTML(t.created_at||t.date||'—')}</p><p><b>Type:</b> ${escapeHTML(t.type||'—')}</p><p><b>Amount:</b> ${money(t.amount)}</p><p><b>Status:</b> ${escapeHTML(t.status||'—')}</p><p><b>Provider reference:</b> ${escapeHTML(t.provider_reference||'Pending')}</p><p><b>Description:</b> ${escapeHTML(t.description||'—')}</p>`}
+function renderProfile(){document.getElementById('profileDetails').innerHTML=`<p><b>Username</b><br>${escapeHTML(user.username||'')}</p><p><b>Email address</b><br>${escapeHTML(user.email||'')}</p><p><b>Phone number</b><br>${escapeHTML(user.phone||'')}</p><p><b>Registered country</b><br>${escapeHTML(countries[user.country]?.name||user.country||'')}</p><p><b>Account currency</b><br>${escapeHTML(countries[user.country]?.currency||'')}</p><p><b>Account status</b><br><span class="pill">${escapeHTML(user.status||'Active')}</span></p>`}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function copyReferral(){let s=document.getElementById('refLink').textContent;try{await navigator.clipboard.writeText(s);alert('Referral link copied.')}catch{alert(s)}}
+document.getElementById('wdAmount').addEventListener('input',e=>{let a=Number(e.target.value),fee=a*.07;document.getElementById('feePreview').textContent=`Withdrawal fee (7%): ${money(fee)} · Estimated net: ${money(Math.max(0,a-fee))}`});
+async function sendChat(){let input=document.getElementById('chatInput'),v=input.value.trim(),file=document.getElementById('chatFile').files[0];if(!v&&!file)return;try{let form=new FormData();form.append('message',v);if(file)form.append('attachment',file);const res=await fetch(`${API_BASE}/messages`,{method:'POST',headers:authToken?{Authorization:`Bearer ${authToken}`}:{},body:form});let d=await res.json();if(!res.ok)throw Error(d.message||'Message could not be sent');input.value='';document.getElementById('chatFile').value='';document.getElementById('fileName').textContent='';await loadMessages()}catch(e){message('fileName',e.message)}}
+async function loadMessages(){try{const d=await api('/messages');const box=document.getElementById('chatMessages');box.innerHTML='';(d.messages||[]).forEach(m=>{const el=document.createElement('div');el.className='bubble'+(m.sender==='member'?' mine':'');el.textContent=m.message||'';box.appendChild(el)});box.scrollTop=box.scrollHeight}catch(e){console.warn('Messages API:',e.message)}}
+document.getElementById('chatFile').addEventListener('change',e=>{document.getElementById('fileName').textContent=e.target.files[0]?'Selected: '+e.target.files[0].name:''});
+async function loadReferrals(){try{const d=await api('/referrals');document.getElementById('refCount').textContent=d.total_referrals??0;document.getElementById('refEarn').textContent=money(d.total_commission||0)}catch(e){console.warn(e.message)}}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installMessage').textContent='Your browser supports installation. Tap Install app to continue.'});
+async function installApp(){if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else document.getElementById('installMessage').textContent='For installation, host this site over HTTPS with a web-app manifest and service worker, then use your browser menu and choose Install app / Add to Home screen.'}
+updateNetworks('dep');updateNetworks('wd');
+</script>
+<script src="script.js"></script>
+</body>
+</html>
